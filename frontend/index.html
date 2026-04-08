@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memochain - On-Chain Messaging</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="logo">
+          <span class="gradient-text">Memo</span>chain
+        </div>
+        <button id="connectBtn" class="btn btn-secondary">Connect Wallet</button>
+      </header>
+
+      <main>
+        <section class="hero glass-box">
+          <h1>On-Chain Messaging</h1>
+          <p>Send payments with encrypted-like memos on the Stellar network.</p>
+          
+          <div class="input-group">
+            <label for="recipient">Recipient Address</label>
+            <input type="text" id="recipient" placeholder="G..." />
+          </div>
+
+          <div class="input-group">
+            <label for="amount">Amount (XLM)</label>
+            <input type="number" id="amount" placeholder="1" step="0.01" />
+          </div>
+
+          <div class="input-group">
+            <label for="message">Your Message (Memo)</label>
+            <textarea id="message" rows="3" placeholder="Enter your message here..."></textarea>
+            <div class="char-count"><span id="charLen">0</span>/28</div>
+          </div>
+
+          <button id="sendBtn" class="btn btn-primary" disabled>
+            <span class="btn-text">Send Message</span>
+            <div class="loader hidden"></div>
+          </button>
+
+          <div id="feedbackBanner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="statusSection" class="glass-box hidden">
+          <h2>Transaction Status</h2>
+          <div id="statusContent">
+            <div class="status-item">
+              <span class="label">Message:</span>
+              <span id="displayMessage" class="value"></span>
+            </div>
+            <div class="status-item">
+              <span class="label">TX Hash:</span>
+              <a id="txHashLink" href="#" target="_blank" class="value link"></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="historySection" class="glass-box">
+          <h2>Message History</h2>
+          <div id="historyList">
+            <p>No messages sent yet.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Memochain • Built on Stellar</p>
+      </footer>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
